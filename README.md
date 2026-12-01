@@ -127,3 +127,13 @@ tools/build-images.py         rigenera le immagini ottimizzate
 - Immagini in WebP con fallback JPEG, caricamento differito, dimensioni dichiarate.
 - Contrasto dei testi verificato secondo WCAG 2.1 livello AA.
 - Rispetta l'impostazione di sistema "riduci le animazioni".
+
+---
+
+## Guida Privata (cartella `guida/`)
+
+Guida ai dintorni da mandare agli ospiti: colazione, aperitivo, pranzo, cena e
+cosa visitare, con un pulsante "Apri la mappa" per ogni posto.
+
+- Pagina web: `guida/index.html` → online all'indirizzo del sito + `/guida/`
+- PDF da mandare su WhatsApp: `guida/Il-Rustico-Guida-Privata.pdf`

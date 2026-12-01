@@ -1,0 +1,431 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Il Rustico – Guida Privata</title>
+<style>@font-face{font-family:Cinzel;font-weight:400;src:url(fonts/cinzel-latin-400-normal.woff2)}
+@font-face{font-family:Cinzel;font-weight:600;src:url(fonts/cinzel-latin-600-normal.woff2)}
+@font-face{font-family:Corm;font-weight:500;src:url(fonts/cormorant-garamond-latin-500-normal.woff2)}
+@font-face{font-family:Corm;font-weight:600;src:url(fonts/cormorant-garamond-latin-600-normal.woff2)}
+@font-face{font-family:Corm;font-weight:500;font-style:italic;src:url(fonts/cormorant-garamond-latin-500-italic.woff2)}
+@font-face{font-family:Corm;font-weight:600;font-style:italic;src:url(fonts/cormorant-garamond-latin-600-italic.woff2)}
+@font-face{font-family:Vibes;src:url(fonts/great-vibes-latin-400-normal.woff2)}
+@page{size:135mm 240mm;margin:0}
+:root{--gold:#d8b46a;--gold2:#f0d79b;--ivory:#f7ecdb;--ivory2:#e6d3b8;--bord:#5a0f18}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#24060a}
+body{font-family:Corm,serif;color:var(--ivory);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:135mm;height:240mm;position:relative;overflow:hidden;page-break-after:always;
+ background:radial-gradient(ellipse 120% 70% at 50% 0%,#74161f 0%,#4b0c14 45%,#2a070b 100%)}
+.page::before{content:"";position:absolute;inset:0;opacity:.07;
+ background-image:linear-gradient(#000 1px,transparent 1px),linear-gradient(90deg,#000 1px,transparent 1px);
+ background-size:9mm 4.5mm}
+.mapbg{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.frame{position:absolute;inset:4.5mm;border:.3mm solid var(--gold);opacity:.85}
+.frame2{position:absolute;inset:6mm;border:.15mm solid var(--gold);opacity:.5}
+.corner{position:absolute;width:12mm;height:12mm}
+.corner.tl{top:2.5mm;left:2.5mm}.corner.tr{top:2.5mm;right:2.5mm;transform:scaleX(-1)}
+.corner.bl{bottom:2.5mm;left:2.5mm;transform:scaleY(-1)}.corner.br{bottom:2.5mm;right:2.5mm;transform:scale(-1,-1)}
+.content{position:absolute;left:10mm;right:10mm;top:9mm;bottom:12mm}
+.pnum{position:absolute;bottom:6.6mm;left:0;right:0;text-align:center;font-family:Cinzel;font-size:7.5pt;letter-spacing:.3em;color:var(--gold)}
+
+/* sezioni */
+.sec{text-align:center;margin:1mm 0 3.2mm}
+.secline{display:flex;align-items:center;justify-content:center;gap:2.5mm}
+.secline span{flex:0 0 18mm;height:.25mm;background:linear-gradient(90deg,transparent,var(--gold))}
+.secline span:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
+.si{width:7mm;height:7mm;fill:none;stroke:var(--gold);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+h2{font-family:Cinzel;font-weight:600;font-size:23pt;letter-spacing:.11em;color:var(--gold2);margin-top:1mm;text-transform:uppercase;line-height:1.05}
+.script{font-family:Vibes;font-size:25pt;color:var(--gold);line-height:1;margin-top:-.5mm}
+.script.big{font-size:40pt}
+.q{font-style:italic;font-weight:600;font-size:15.5pt;color:var(--ivory);margin-top:1.4mm}
+
+/* schede */
+.card{position:relative;margin-top:4.6mm;padding:3.6mm 4mm 3.8mm;border-radius:2.2mm;
+ background:linear-gradient(160deg,#5e1019,#3a0a10);
+ border:.3mm solid rgba(216,180,106,.75);}
+.ch{display:flex;align-items:center;gap:2.4mm}
+.med{flex:0 0 11mm;height:11mm;border-radius:50%;border:.35mm solid var(--gold);display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(circle at 35% 30%,#7a1a24,#3a0a10)}
+.ic{width:6mm;height:6mm;fill:none;stroke:var(--gold2);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.nm{flex:1;min-width:0}
+h3{font-family:Cinzel;font-weight:600;font-size:15pt;letter-spacing:.06em;color:var(--gold2);line-height:1.1}
+.kind{font-family:Montserrat;font-weight:500;font-size:8.8pt;letter-spacing:.07em;color:var(--ivory2);text-transform:uppercase;margin-top:.5mm}
+.tag{flex:0 0 auto;align-self:flex-start;margin-top:.4mm;display:flex;align-items:center;gap:1mm;
+ font-family:Montserrat;font-weight:700;font-size:7.6pt;letter-spacing:.1em;text-transform:uppercase;
+ color:#3a0a10;background:linear-gradient(90deg,#c99a4c,#f0d79b,#c99a4c);padding:.8mm 2.2mm;border-radius:3mm}
+.ti{width:3mm;height:3mm;fill:#7a1a24;stroke:none}
+.txt{font-weight:600;font-size:16.5pt;line-height:1.2;margin-top:2.2mm;color:var(--ivory)}
+.txt b{color:var(--gold2);font-weight:600}
+.info{font-family:Montserrat;font-weight:500;font-size:9.8pt;line-height:1.4;color:var(--ivory2);margin-top:1.8mm}
+.info b{color:var(--gold2);font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:2mm;margin-top:2.4mm}
+.btns.center{justify-content:center;margin-top:7mm}
+.btn{flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;gap:1.4mm;text-decoration:none;
+ font-family:Montserrat;font-weight:700;font-size:9.4pt;letter-spacing:.08em;color:#3a0a10;
+ background:linear-gradient(180deg,#f3dca2,#c99a4c);padding:2.3mm 4mm;border-radius:5mm;
+ }
+.btn.ghost{background:transparent;color:var(--gold2);border:.3mm solid var(--gold);}
+.bi{width:4mm;height:4mm;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* copertina */
+.cover .coverimg{position:absolute;top:0;left:0;width:135mm;height:135mm;object-fit:cover}
+.covfade{position:absolute;top:95mm;left:0;right:0;height:42mm;background:linear-gradient(180deg,transparent,#3d0a10 90%)}
+.covtxt{position:absolute;top:133mm;left:12mm;right:12mm;text-align:center}
+.lead{font-weight:600;font-size:17.5pt;line-height:1.25;margin-top:1.5mm}
+.hint{display:flex;align-items:center;justify-content:center;gap:1.6mm;margin-top:6mm;font-family:Montserrat;font-weight:500;font-size:10.6pt;line-height:1.4;
+ color:var(--ivory);border:.3mm solid var(--gold);border-radius:6mm;padding:2.4mm 3.5mm;background:rgba(0,0,0,.2)}
+.hint b{color:var(--gold2)}
+.hi{flex:0 0 5mm;height:5mm;fill:none;stroke:var(--gold);stroke-width:1.8}
+.toc{margin-top:10mm;font-family:Cinzel;font-size:9.6pt;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
+
+/* pagina 2 */
+.suitepic{margin:2mm auto 0;width:72mm;height:92mm;border:.35mm solid var(--gold);padding:1.2mm;border-radius:36mm 36mm 2mm 2mm;overflow:hidden}
+.suitepic img{width:100%;height:100%;object-fit:cover;object-position:50% 72%;border-radius:35mm 35mm 1.4mm 1.4mm;display:block}
+.how{margin-top:4mm}
+.step,.aq{display:flex;gap:3mm;align-items:center;font-weight:600;font-size:16.5pt;line-height:1.2;margin-top:3.4mm}
+.step b,.aq b,.note b{color:var(--gold2)}
+.n{flex:0 0 8.5mm;height:8.5mm;border-radius:50%;border:.35mm solid var(--gold);display:flex;align-items:center;justify-content:center;
+ font-family:Cinzel;font-weight:600;font-size:12pt;color:var(--gold2);background:radial-gradient(circle at 35% 30%,#7a1a24,#3a0a10)}
+.ii{width:4.4mm;height:4.4mm;fill:var(--gold);stroke:none;vertical-align:-.6mm}
+.note{margin-top:6mm;text-align:center;font-style:italic;font-weight:600;font-size:15pt;line-height:1.25;padding:3mm;border-top:.25mm solid rgba(216,180,106,.6);border-bottom:.25mm solid rgba(216,180,106,.6)}
+.note .ii{fill:none;stroke:var(--gold);stroke-width:1.8}
+
+/* foto intera */
+.page.full img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* saluto */
+.ask{margin-top:5mm}
+.ai{flex:0 0 8.5mm;height:8.5mm;padding:1.6mm;border-radius:50%;border:.35mm solid var(--gold);fill:none;stroke:var(--gold2);stroke-width:1.7;
+ stroke-linecap:round;stroke-linejoin:round;background:radial-gradient(circle at 35% 30%,#7a1a24,#3a0a10)}
+.compass{display:block;width:30mm;height:30mm;margin:9mm auto 0;opacity:.8}
+.bye{text-align:center;margin-top:30mm}
+.caps{font-family:Cinzel;font-size:9.4pt;letter-spacing:.24em;color:var(--gold);margin-top:2mm}
+.small{font-family:Montserrat;font-size:8pt;letter-spacing:.2em;color:var(--ivory2);margin-top:1mm;text-transform:uppercase}
+
+.thanks{font-style:italic;font-weight:600;font-size:16pt;color:var(--ivory);margin:3mm 0 1mm}
+.hint span{text-align:left}
+.sec.mini{margin-top:5mm}
+.sec.mini h2{margin-top:.5mm}
+.sec.mini.first{margin-top:1mm}
+.tight .card{margin-top:3mm;padding:2.8mm 4mm 3mm}
+.tight .sec.mini{margin-top:4mm;margin-bottom:1mm}
+.tight .sec.mini.first{margin-top:1mm}
+
+.bgphoto{position:absolute;left:0;width:100%;pointer-events:none}
+.suitebg{top:0;height:100%;object-fit:cover}
+.saunabg{bottom:8mm;height:105mm;object-fit:cover}
+.intro{text-align:center;font-style:italic;font-weight:600;font-size:17pt;line-height:1.25;margin:6mm 4mm 0}
+.intro b{color:var(--gold2)}
+.p2 .how{margin-top:62mm}
+.p2 .step{background:rgba(42,7,11,.55);border:.25mm solid rgba(216,180,106,.45);border-radius:2mm;padding:2.4mm 3mm;margin-top:2.6mm}
+.p2 .note{background:rgba(42,7,11,.55)}
+.last .aq{background:rgba(42,7,11,.5);border-radius:2mm;padding:1.6mm 2.4mm;margin-top:2.4mm}
+.p2 .step,.p2 .note,.last .aq{background:#3f0a11}
+
+.intro{background:#3f0a11;border:.25mm solid rgba(216,180,106,.45);border-radius:2mm;padding:2.6mm 3mm;margin:5mm 2mm 0}
+.p2 .sec{background:#4a0c14;border-radius:2mm;padding:1mm 0 2mm;margin-left:6mm;margin-right:6mm}
+.bye{background:#3f0a11;border:.25mm solid rgba(216,180,106,.45);border-radius:2mm;padding:3mm 2mm 3.5mm;margin-left:4mm;margin-right:4mm}
+
+@media screen{
+ html,body{background:#1a0407}
+ body{padding:14px 0 30px}
+ .page{margin:0 auto 14px;border-radius:4px;page-break-after:auto}
+ .page:not(.cover){height:auto;min-height:240mm}
+ .page:not(.cover) .content{position:relative;inset:auto;margin:0 10mm;padding:9mm 0 15mm}
+}
+</style></head><body><section class="page cover">
+ <img class="coverimg" src="cover.jpg">
+ <div class="covfade"></div>
+ <div class="frame"></div><div class="frame2"></div><svg class="corner tl" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><svg class="corner tr" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><svg class="corner bl" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><svg class="corner br" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg>
+ <div class="covtxt">
+  <div class="script big">Benvenuti</div>
+  <p class="lead">Abbiamo scelto per voi i nostri posti del cuore: dove fare colazione, l'aperitivo, la cena e cosa visitare.</p>
+  <div class="hint"><svg class="hi" viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Toccate i pulsanti dorati: <b>si apre la mappa</b> e vi porta lì.</span></div>
+  <div class="toc">Colazione · Aperitivo · Cena · Da scoprire</div>
+ </div>
+</section><section class="page p2"><img class="bgphoto suitebg" src="suite_bg.png"><svg class="mapbg" viewBox="0 0 135 240" preserveAspectRatio="none">
+ <g fill="none" stroke="#d8b46a" stroke-width=".25" opacity=".55">
+  <path d="M-5 40 C 20 30, 40 55, 70 45 S 120 30, 140 42"/>
+  <path d="M-5 47 C 22 38, 42 62, 72 52 S 118 38, 140 50"/>
+  <path d="M-5 120 C 30 105, 55 140, 90 125 S 125 110, 140 118"/>
+  <path d="M-5 128 C 30 114, 57 148, 92 133 S 126 118, 140 126"/>
+  <path d="M-5 200 C 25 190, 50 215, 80 205 S 120 192, 140 200"/>
+  <path d="M-5 207 C 26 198, 52 222, 82 212 S 121 199, 140 207"/>
+  <ellipse cx="108" cy="80" rx="16" ry="9"/><ellipse cx="108" cy="80" rx="10" ry="5.5"/><ellipse cx="108" cy="80" rx="4.5" ry="2.4"/>
+  <ellipse cx="25" cy="165" rx="14" ry="8"/><ellipse cx="25" cy="165" rx="8.5" ry="4.6"/>
+ </g>
+ <path d="M12 225 C 30 190, 15 160, 40 140 S 95 120, 100 90 S 80 40, 120 18" fill="none" stroke="#d8b46a" stroke-width=".45" stroke-dasharray="1.6 1.6" opacity=".6"/>
+ <g stroke="#d8b46a" stroke-width=".5" opacity=".6"><path d="M117 15l6 6M123 15l-6 6"/></g>
+</svg><div class="frame"></div><div class="frame2"></div><svg class="corner tl" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><svg class="corner tr" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><svg class="corner bl" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><svg class="corner br" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><div class="content">
+ <div class="sec" style="margin-top:3mm">
+  <div class="secline"><span></span><svg class="si" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span></span></div>
+  <h2>La vostra mappa</h2>
+  <div class="script">del tesoro</div>
+ </div>
+ <p class="intro">Ogni posto di questa guida l'abbiamo scelto con cura, <b>pensando a voi</b>.</p>
+ <div class="how">
+  <div class="step"><div class="n">1</div><div>Toccate <b>APRI LA MAPPA</b>: Google Maps vi porta direttamente al locale.</div></div>
+  <div class="step"><div class="n">2</div><div>Il <b>cuore dorato</b> <svg class="ii" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg> indica i nostri preferiti.</div></div>
+  <div class="step"><div class="n">3</div><div>Prima di uscire controllate gli orari su Maps e, la sera, <b>prenotate</b>.</div></div>
+ </div>
+ <div class="note"><svg class="ii" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg> Avete un dubbio? <b>Scriveteci</b>: vi rispondiamo subito e prenotiamo noi per voi, se volete.</div>
+</div><div class="pnum">I</div></section><section class="page "><svg class="mapbg" viewBox="0 0 135 240" preserveAspectRatio="none">
+ <g fill="none" stroke="#d8b46a" stroke-width=".25" opacity=".55">
+  <path d="M-5 40 C 20 30, 40 55, 70 45 S 120 30, 140 42"/>
+  <path d="M-5 47 C 22 38, 42 62, 72 52 S 118 38, 140 50"/>
+  <path d="M-5 120 C 30 105, 55 140, 90 125 S 125 110, 140 118"/>
+  <path d="M-5 128 C 30 114, 57 148, 92 133 S 126 118, 140 126"/>
+  <path d="M-5 200 C 25 190, 50 215, 80 205 S 120 192, 140 200"/>
+  <path d="M-5 207 C 26 198, 52 222, 82 212 S 121 199, 140 207"/>
+  <ellipse cx="108" cy="80" rx="16" ry="9"/><ellipse cx="108" cy="80" rx="10" ry="5.5"/><ellipse cx="108" cy="80" rx="4.5" ry="2.4"/>
+  <ellipse cx="25" cy="165" rx="14" ry="8"/><ellipse cx="25" cy="165" rx="8.5" ry="4.6"/>
+ </g>
+ <path d="M12 225 C 30 190, 15 160, 40 140 S 95 120, 100 90 S 80 40, 120 18" fill="none" stroke="#d8b46a" stroke-width=".45" stroke-dasharray="1.6 1.6" opacity=".6"/>
+ <g stroke="#d8b46a" stroke-width=".5" opacity=".6"><path d="M117 15l6 6M123 15l-6 6"/></g>
+</svg><div class="frame"></div><div class="frame2"></div><svg class="corner tl" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><svg class="corner tr" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><svg class="corner bl" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><svg class="corner br" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><div class="content"><div class="sec">
+ <div class="secline"><span></span><svg class="si" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg><span></span></div>
+ <h2>Colazione</h2>
+ <div class="script">Buongiorno!</div>
+ <p class="q">Come volete iniziare la giornata?</p>
+</div><div class="card">
+ <div class="ch"><div class="med"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg></div><div class="nm"><h3>GIOYA</h3><div class="kind">Pasticceria e cioccolateria</div></div><span class="tag"><svg class="ti" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Preferito</span></div>
+ <p class="txt">Croissant caldi e dolci artigianali. Il nostro consiglio: <b>una cioccolata calda</b>.</p>
+ <div class="info">Via Battitore · Ciriè</div>
+ <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=GIOYA+Pasticceria+Cioccolateria+Via+Battitore+Ciri%C3%A8"><svg class="bi" viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>APRI LA MAPPA</a><a class="btn ghost" href="tel:+393518939579"><svg class="bi" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>351 893 9579</a></div>
+</div><div class="card">
+ <div class="ch"><div class="med"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg></div><div class="nm"><h3>SABLÉ</h3><div class="kind">Bistrot, dolci e caffè</div></div></div>
+ <p class="txt">Una colazione tranquilla nel centro storico, senza fretta.</p>
+ <div class="info">Via Vittorio Emanuele II 102 · Ciriè</div>
+ <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Sabl%C3%A9+Bistrot+Dolci+Caff%C3%A8+Via+Vittorio+Emanuele+II+102+Ciri%C3%A8"><svg class="bi" viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>APRI LA MAPPA</a><a class="btn ghost" href="tel:+393923772787"><svg class="bi" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>392 377 2787</a></div>
+</div><div class="card">
+ <div class="ch"><div class="med"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg></div><div class="nm"><h3>13 FLOWERS</h3><div class="kind">Coffee &amp; drink</div></div></div>
+ <p class="txt">Brunch e <b>pancake</b> la mattina, cocktail e taglieri la sera.</p>
+ <div class="info">Corso Nazioni Unite 73 · Ciriè · <b>domenica chiuso</b></div>
+ <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=13+Flowers+Coffee+and+Drink+Ciri%C3%A8&amp;query_place_id=ChIJ9SetKgBniEcRkm8L_YfqWN0"><svg class="bi" viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>APRI LA MAPPA</a></div>
+</div></div><div class="pnum">II</div></section><section class="page tight"><svg class="mapbg" viewBox="0 0 135 240" preserveAspectRatio="none">
+ <g fill="none" stroke="#d8b46a" stroke-width=".25" opacity=".55">
+  <path d="M-5 40 C 20 30, 40 55, 70 45 S 120 30, 140 42"/>
+  <path d="M-5 47 C 22 38, 42 62, 72 52 S 118 38, 140 50"/>
+  <path d="M-5 120 C 30 105, 55 140, 90 125 S 125 110, 140 118"/>
+  <path d="M-5 128 C 30 114, 57 148, 92 133 S 126 118, 140 126"/>
+  <path d="M-5 200 C 25 190, 50 215, 80 205 S 120 192, 140 200"/>
+  <path d="M-5 207 C 26 198, 52 222, 82 212 S 121 199, 140 207"/>
+  <ellipse cx="108" cy="80" rx="16" ry="9"/><ellipse cx="108" cy="80" rx="10" ry="5.5"/><ellipse cx="108" cy="80" rx="4.5" ry="2.4"/>
+  <ellipse cx="25" cy="165" rx="14" ry="8"/><ellipse cx="25" cy="165" rx="8.5" ry="4.6"/>
+ </g>
+ <path d="M12 225 C 30 190, 15 160, 40 140 S 95 120, 100 90 S 80 40, 120 18" fill="none" stroke="#d8b46a" stroke-width=".45" stroke-dasharray="1.6 1.6" opacity=".6"/>
+ <g stroke="#d8b46a" stroke-width=".5" opacity=".6"><path d="M117 15l6 6M123 15l-6 6"/></g>
+</svg><div class="frame"></div><div class="frame2"></div><svg class="corner tl" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><svg class="corner tr" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><svg class="corner bl" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><svg class="corner br" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><div class="content"><div class="sec mini first"><div class="secline"><span></span><svg class="si" viewBox="0 0 24 24"><path d="M7 11a5 5 0 0 1 10 0z"/><path d="M7 11l5 11 5-11"/><path d="M9.5 6.5a3 3 0 0 1 5 0"/></svg><span></span></div><h2>Una dolcezza</h2><p class="q">Gelato o pasticcino, anche d'inverno?</p></div><div class="card">
+ <div class="ch"><div class="med"><svg class="ic" viewBox="0 0 24 24"><path d="M7 11a5 5 0 0 1 10 0z"/><path d="M7 11l5 11 5-11"/><path d="M9.5 6.5a3 3 0 0 1 5 0"/></svg></div><div class="nm"><h3>ARTIDE</h3><div class="kind">Gelateria e pasticceria</div></div><span class="tag"><svg class="ti" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Preferito</span></div>
+ <p class="txt">La nostra gelateria del cuore. Assaggiate l'<b>Happy Torta</b> e diteci se vi piace!</p>
+ <div class="info">Via Stura 72 · Ciriè · <b>lunedì chiuso</b></div>
+ <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Artide+Gelateria+Via+Stura+72+Ciri%C3%A8&amp;query_place_id=ChIJ3U9rtedniEcRRXJwmohhNV8"><svg class="bi" viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>APRI LA MAPPA</a></div>
+</div><div class="sec mini"><div class="secline"><span></span><svg class="si" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M3 4v6a2 2 0 0 0 2 2v8M21 4v16"/></svg><span></span></div><h2>Pranzo</h2><p class="q">Cucina piemontese o sushi?</p></div><div class="card">
+ <div class="ch"><div class="med"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M3 4v6a2 2 0 0 0 2 2v8M21 4v16"/></svg></div><div class="nm"><h3>LA DUJA</h3><div class="kind">Ristorante e vineria</div></div></div>
+ <p class="txt">Piatti piemontesi e tanti vini. Da provare: <b>la fonduta</b> e il brasato.</p>
+ <div class="info">Via Cavour 9 · Ciriè · meglio prenotare</div>
+ <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=La+Duja+Ciri%C3%A8&amp;query_place_id=ChIJRQWxvQBniEcRuWKZ6zQ8j-Y"><svg class="bi" viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>APRI LA MAPPA</a><a class="btn ghost" href="tel:+390119222290"><svg class="bi" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>011 922 2290</a></div>
+</div><div class="card">
+ <div class="ch"><div class="med"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2 1.5-3 4-3 7v3h3"/></svg></div><div class="nm"><h3>SUSHI KIZUNA</h3><div class="kind">Sushi · Borgaro</div></div></div>
+ <p class="txt">Voglia di qualcosa di leggero? <b>Sushi a pranzo</b>, a circa 15 minuti.</p>
+ <div class="info">Via Garibaldi 18 · Borgaro Torinese · pranzo 12–15</div>
+ <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ristorante+Sushi+Kizuna+Borgaro+Torinese&amp;query_place_id=ChIJ-7bgcwBviEcRkis8VLEPFms"><svg class="bi" viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>APRI LA MAPPA</a></div>
+</div></div><div class="pnum">III</div></section><section class="page "><svg class="mapbg" viewBox="0 0 135 240" preserveAspectRatio="none">
+ <g fill="none" stroke="#d8b46a" stroke-width=".25" opacity=".55">
+  <path d="M-5 40 C 20 30, 40 55, 70 45 S 120 30, 140 42"/>
+  <path d="M-5 47 C 22 38, 42 62, 72 52 S 118 38, 140 50"/>
+  <path d="M-5 120 C 30 105, 55 140, 90 125 S 125 110, 140 118"/>
+  <path d="M-5 128 C 30 114, 57 148, 92 133 S 126 118, 140 126"/>
+  <path d="M-5 200 C 25 190, 50 215, 80 205 S 120 192, 140 200"/>
+  <path d="M-5 207 C 26 198, 52 222, 82 212 S 121 199, 140 207"/>
+  <ellipse cx="108" cy="80" rx="16" ry="9"/><ellipse cx="108" cy="80" rx="10" ry="5.5"/><ellipse cx="108" cy="80" rx="4.5" ry="2.4"/>
+  <ellipse cx="25" cy="165" rx="14" ry="8"/><ellipse cx="25" cy="165" rx="8.5" ry="4.6"/>
+ </g>
+ <path d="M12 225 C 30 190, 15 160, 40 140 S 95 120, 100 90 S 80 40, 120 18" fill="none" stroke="#d8b46a" stroke-width=".45" stroke-dasharray="1.6 1.6" opacity=".6"/>
+ <g stroke="#d8b46a" stroke-width=".5" opacity=".6"><path d="M117 15l6 6M123 15l-6 6"/></g>
+</svg><div class="frame"></div><div class="frame2"></div><svg class="corner tl" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><svg class="corner tr" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><svg class="corner bl" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><svg class="corner br" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><div class="content"><div class="sec">
+ <div class="secline"><span></span><svg class="si" viewBox="0 0 24 24"><path d="M5 4h14l-7 8z"/><path d="M12 12v7"/><path d="M8 20h8"/><circle cx="16.5" cy="6.5" r="1.2"/></svg><span></span></div>
+ <h2>Aperitivo</h2>
+ <div class="script">Cin cin!</div>
+ <p class="q">È l'ora di un brindisi: dove andiamo?</p>
+</div><div class="card">
+ <div class="ch"><div class="med"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h14l-7 8z"/><path d="M12 12v7"/><path d="M8 20h8"/><circle cx="16.5" cy="6.5" r="1.2"/></svg></div><div class="nm"><h3>ALICE IN WONDERLAND</h3><div class="kind">Caffetteria e cocktail</div></div><span class="tag"><svg class="ti" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Preferito</span></div>
+ <p class="txt">Come entrare nel Paese delle Meraviglie: fiori, luci e cocktail, con un <b>tagliere ricco</b>.</p>
+ <div class="info">Via Vittorio Emanuele II 44 · Ciriè · <b>martedì chiuso</b></div>
+ <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Alice+in+Wonderland+Ciri%C3%A8&amp;query_place_id=ChIJX6yFRXFniEcRddHY7bR_deQ"><svg class="bi" viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>APRI LA MAPPA</a><a class="btn ghost" href="tel:+393426101395"><svg class="bi" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>342 610 1395</a></div>
+</div><div class="card">
+ <div class="ch"><div class="med"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h14l-7 8z"/><path d="M12 12v7"/><path d="M8 20h8"/><circle cx="16.5" cy="6.5" r="1.2"/></svg></div><div class="nm"><h3>OSTERIA SOCIAL</h3><div class="kind">Wine bar e cucina</div></div><span class="tag">Romantico</span></div>
+ <p class="txt">Un calice di vino in un <b>cortile nascosto</b> pieno di verde: il posto più romantico del centro.</p>
+ <div class="info">Via Vittorio Emanuele II 58 · Ciriè · aperto la sera, <b>domenica e lunedì chiuso</b></div>
+ <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Osteria+Social+Ciri%C3%A8&amp;query_place_id=ChIJ1QjL829niEcRJ68yqkC1-Ws"><svg class="bi" viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>APRI LA MAPPA</a></div>
+</div><div class="card">
+ <div class="ch"><div class="med"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h14l-7 8z"/><path d="M12 12v7"/><path d="M8 20h8"/><circle cx="16.5" cy="6.5" r="1.2"/></svg></div><div class="nm"><h3>CIVICO 9</h3><div class="kind">Cocktail bar · San Maurizio</div></div></div>
+ <p class="txt">Locale curato e accogliente, a 5 minuti. Provate un <b>gin tonic</b>.</p>
+ <div class="info">Via Olivari 9 · San Maurizio Canavese</div>
+ <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Civico+9+Via+Olivari+9+San+Maurizio+Canavese&amp;query_place_id=ChIJ9Ux7cQBniEcRdCoSOpbGAkk"><svg class="bi" viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>APRI LA MAPPA</a></div>
+</div></div><div class="pnum">IV</div></section><section class="page "><svg class="mapbg" viewBox="0 0 135 240" preserveAspectRatio="none">
+ <g fill="none" stroke="#d8b46a" stroke-width=".25" opacity=".55">
+  <path d="M-5 40 C 20 30, 40 55, 70 45 S 120 30, 140 42"/>
+  <path d="M-5 47 C 22 38, 42 62, 72 52 S 118 38, 140 50"/>
+  <path d="M-5 120 C 30 105, 55 140, 90 125 S 125 110, 140 118"/>
+  <path d="M-5 128 C 30 114, 57 148, 92 133 S 126 118, 140 126"/>
+  <path d="M-5 200 C 25 190, 50 215, 80 205 S 120 192, 140 200"/>
+  <path d="M-5 207 C 26 198, 52 222, 82 212 S 121 199, 140 207"/>
+  <ellipse cx="108" cy="80" rx="16" ry="9"/><ellipse cx="108" cy="80" rx="10" ry="5.5"/><ellipse cx="108" cy="80" rx="4.5" ry="2.4"/>
+  <ellipse cx="25" cy="165" rx="14" ry="8"/><ellipse cx="25" cy="165" rx="8.5" ry="4.6"/>
+ </g>
+ <path d="M12 225 C 30 190, 15 160, 40 140 S 95 120, 100 90 S 80 40, 120 18" fill="none" stroke="#d8b46a" stroke-width=".45" stroke-dasharray="1.6 1.6" opacity=".6"/>
+ <g stroke="#d8b46a" stroke-width=".5" opacity=".6"><path d="M117 15l6 6M123 15l-6 6"/></g>
+</svg><div class="frame"></div><div class="frame2"></div><svg class="corner tl" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><svg class="corner tr" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><svg class="corner bl" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><svg class="corner br" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><div class="content"><div class="sec">
+ <div class="secline"><span></span><svg class="si" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2 1.5-3 4-3 7v3h3"/></svg><span></span></div>
+ <h2>Cena</h2>
+ <div class="script">a lume di candela</div>
+ <p class="q">Stasera che cosa vi va?</p>
+</div><div class="card">
+ <div class="ch"><div class="med"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></div><div class="nm"><h3>LA CREDENZA</h3><div class="kind">Ristorante · San Maurizio</div></div><span class="tag">Stella Michelin</span></div>
+ <p class="txt">Per la <b>serata speciale</b>: cucina piemontese creativa e una cantina di 1700 vini, a 5 minuti dalla suite.</p>
+ <div class="info">Via Cavour 22 · San Maurizio · <b>solo su prenotazione</b></div>
+ <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=La+Credenza+San+Maurizio+Canavese&amp;query_place_id=ChIJA8UlCmxmiEcRpdxT-DAqhn4"><svg class="bi" viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>APRI LA MAPPA</a></div>
+</div><div class="card">
+ <div class="ch"><div class="med"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2 1.5-3 4-3 7v3h3"/></svg></div><div class="nm"><h3>TRÁTO</h3><div class="kind">Tapas e cocktail</div></div><span class="tag"><svg class="ti" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Provato da noi</span></div>
+ <p class="txt">Provato da noi: <b>tapas spagnole</b> da condividere in due. Vivace e sfizioso.</p>
+ <div class="info">Via Vittorio Emanuele II 151 · Ciriè · meglio prenotare</div>
+ <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Tr%C3%A1to+Via+Vittorio+Emanuele+II+151+Ciri%C3%A8"><svg class="bi" viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>APRI LA MAPPA</a><a class="btn ghost" href="tel:+393928042028"><svg class="bi" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>392 804 2028</a><a class="btn ghost" href="https://tratocirie.com/"><svg class="bi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>SITO</a></div>
+</div><div class="card">
+ <div class="ch"><div class="med"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2 1.5-3 4-3 7v3h3"/></svg></div><div class="nm"><h3>IL PIZZIFICIO</h3><div class="kind">Pizzeria</div></div><span class="tag"><svg class="ti" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Preferito</span></div>
+ <p class="txt">Per noi <b>la pizza più buona di Ciriè</b>: impasto leggero e gusti ricercati.</p>
+ <div class="info">Via Torino 62 · Ciriè · <b>martedì chiuso</b></div>
+ <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Il+Pizzificio+Ciri%C3%A8&amp;query_place_id=ChIJefo54LVniEcRyTRL0QMnQPs"><svg class="bi" viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>APRI LA MAPPA</a></div>
+</div></div><div class="pnum">V</div></section><section class="page "><svg class="mapbg" viewBox="0 0 135 240" preserveAspectRatio="none">
+ <g fill="none" stroke="#d8b46a" stroke-width=".25" opacity=".55">
+  <path d="M-5 40 C 20 30, 40 55, 70 45 S 120 30, 140 42"/>
+  <path d="M-5 47 C 22 38, 42 62, 72 52 S 118 38, 140 50"/>
+  <path d="M-5 120 C 30 105, 55 140, 90 125 S 125 110, 140 118"/>
+  <path d="M-5 128 C 30 114, 57 148, 92 133 S 126 118, 140 126"/>
+  <path d="M-5 200 C 25 190, 50 215, 80 205 S 120 192, 140 200"/>
+  <path d="M-5 207 C 26 198, 52 222, 82 212 S 121 199, 140 207"/>
+  <ellipse cx="108" cy="80" rx="16" ry="9"/><ellipse cx="108" cy="80" rx="10" ry="5.5"/><ellipse cx="108" cy="80" rx="4.5" ry="2.4"/>
+  <ellipse cx="25" cy="165" rx="14" ry="8"/><ellipse cx="25" cy="165" rx="8.5" ry="4.6"/>
+ </g>
+ <path d="M12 225 C 30 190, 15 160, 40 140 S 95 120, 100 90 S 80 40, 120 18" fill="none" stroke="#d8b46a" stroke-width=".45" stroke-dasharray="1.6 1.6" opacity=".6"/>
+ <g stroke="#d8b46a" stroke-width=".5" opacity=".6"><path d="M117 15l6 6M123 15l-6 6"/></g>
+</svg><div class="frame"></div><div class="frame2"></div><svg class="corner tl" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><svg class="corner tr" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><svg class="corner bl" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><svg class="corner br" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><div class="content"><div class="sec">
+ <div class="secline"><span></span><svg class="si" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2 1.5-3 4-3 7v3h3"/></svg><span></span></div>
+ <h2>Cena</h2>
+ <div class="script">altre idee</div>
+ <p class="q">Pizza d'autore, sushi o una serata informale?</p>
+</div><div class="card">
+ <div class="ch"><div class="med"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2 1.5-3 4-3 7v3h3"/></svg></div><div class="nm"><h3>GRANO ANTICO</h3><div class="kind">Pizza gourmet · Venaria</div></div></div>
+ <p class="txt">Pizza d'autore a 20 minuti. Provate il <b>menù degustazione</b>: tante pizze diverse da assaggiare insieme.</p>
+ <div class="info">Via Rossini 4 · Venaria Reale · <b>lunedì chiuso</b></div>
+ <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Grano+Antico+Venaria+Reale&amp;query_place_id=ChIJq6oaOLJuiEcRqYE1A4CXwr0"><svg class="bi" viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>APRI LA MAPPA</a></div>
+</div><div class="card">
+ <div class="ch"><div class="med"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2 1.5-3 4-3 7v3h3"/></svg></div><div class="nm"><h3>SUSHI KIZUNA</h3><div class="kind">Sushi · Borgaro</div></div></div>
+ <p class="txt">Il nuovo sushi di Borgaro: locale moderno e <b>tantissima scelta</b>. Aperto anche a pranzo.</p>
+ <div class="info">Via Garibaldi 18 · Borgaro Torinese</div>
+ <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ristorante+Sushi+Kizuna+Borgaro+Torinese&amp;query_place_id=ChIJ-7bgcwBviEcRkis8VLEPFms"><svg class="bi" viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>APRI LA MAPPA</a></div>
+</div><div class="card">
+ <div class="ch"><div class="med"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2 1.5-3 4-3 7v3h3"/></svg></div><div class="nm"><h3>ROGIS 7.8</h3><div class="kind">Birreria · Caselle</div></div></div>
+ <p class="txt">Per una serata informale: <b>hamburger e birre</b> artigianali.</p>
+ <div class="info">Strada Caselle–Ciriè · Caselle Torinese · dalle 18</div>
+ <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Birreria+Rogis+7.8+Caselle+Torinese"><svg class="bi" viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>APRI LA MAPPA</a><a class="btn ghost" href="tel:+393319971713"><svg class="bi" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>331 997 1713</a><a class="btn ghost" href="https://www.birreriarogis.it/"><svg class="bi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>SITO</a></div>
+</div></div><div class="pnum">VI</div></section><section class="page "><svg class="mapbg" viewBox="0 0 135 240" preserveAspectRatio="none">
+ <g fill="none" stroke="#d8b46a" stroke-width=".25" opacity=".55">
+  <path d="M-5 40 C 20 30, 40 55, 70 45 S 120 30, 140 42"/>
+  <path d="M-5 47 C 22 38, 42 62, 72 52 S 118 38, 140 50"/>
+  <path d="M-5 120 C 30 105, 55 140, 90 125 S 125 110, 140 118"/>
+  <path d="M-5 128 C 30 114, 57 148, 92 133 S 126 118, 140 126"/>
+  <path d="M-5 200 C 25 190, 50 215, 80 205 S 120 192, 140 200"/>
+  <path d="M-5 207 C 26 198, 52 222, 82 212 S 121 199, 140 207"/>
+  <ellipse cx="108" cy="80" rx="16" ry="9"/><ellipse cx="108" cy="80" rx="10" ry="5.5"/><ellipse cx="108" cy="80" rx="4.5" ry="2.4"/>
+  <ellipse cx="25" cy="165" rx="14" ry="8"/><ellipse cx="25" cy="165" rx="8.5" ry="4.6"/>
+ </g>
+ <path d="M12 225 C 30 190, 15 160, 40 140 S 95 120, 100 90 S 80 40, 120 18" fill="none" stroke="#d8b46a" stroke-width=".45" stroke-dasharray="1.6 1.6" opacity=".6"/>
+ <g stroke="#d8b46a" stroke-width=".5" opacity=".6"><path d="M117 15l6 6M123 15l-6 6"/></g>
+</svg><div class="frame"></div><div class="frame2"></div><svg class="corner tl" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><svg class="corner tr" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><svg class="corner bl" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><svg class="corner br" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><div class="content"><div class="sec">
+ <div class="secline"><span></span><svg class="si" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span></span></div>
+ <h2>Ciriè</h2>
+ <div class="script">da scoprire</div>
+ <p class="q">Una passeggiata mano nella mano?</p>
+</div><div class="card">
+ <div class="ch"><div class="med"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div><div class="nm"><h3>IL CENTRO STORICO</h3><div class="kind">Via Vittorio Emanuele II</div></div></div>
+ <p class="txt">Il centro è <b>pedonale</b>: portici, negozi e caffè. Bellissimo di sera, con le luci.</p>
+ <div class="info">Ciriè centro · a piedi</div>
+ <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Vittorio+Emanuele+II+Ciri%C3%A8"><svg class="bi" viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>APRI LA MAPPA</a></div>
+</div><div class="card">
+ <div class="ch"><div class="med"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div><div class="nm"><h3>IL DUOMO</h3><div class="kind">San Giovanni Battista</div></div></div>
+ <p class="txt">Una chiesa gotica di <b>oltre 700 anni</b>. Entrate: dentro è luminosa e sorprendente.</p>
+ <div class="info">Via San Ciriaco 32 · Ciriè</div>
+ <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Duomo+di+San+Giovanni+Battista+Ciri%C3%A8"><svg class="bi" viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>APRI LA MAPPA</a></div>
+</div><div class="card">
+ <div class="ch"><div class="med"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div><div class="nm"><h3>PALAZZO D'ORIA</h3><div class="kind">Il palazzo dei Marchesi</div></div></div>
+ <p class="txt">Ritratti dei Marchesi e una <b>biblioteca antica</b>. Si visita solo in alcune giornate: chiedeteci le date!</p>
+ <div class="info">Corso Martiri della Libertà · Ciriè</div>
+ <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Palazzo+D%27Oria+Ciri%C3%A8"><svg class="bi" viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>APRI LA MAPPA</a></div>
+</div></div><div class="pnum">VII</div></section><section class="page "><svg class="mapbg" viewBox="0 0 135 240" preserveAspectRatio="none">
+ <g fill="none" stroke="#d8b46a" stroke-width=".25" opacity=".55">
+  <path d="M-5 40 C 20 30, 40 55, 70 45 S 120 30, 140 42"/>
+  <path d="M-5 47 C 22 38, 42 62, 72 52 S 118 38, 140 50"/>
+  <path d="M-5 120 C 30 105, 55 140, 90 125 S 125 110, 140 118"/>
+  <path d="M-5 128 C 30 114, 57 148, 92 133 S 126 118, 140 126"/>
+  <path d="M-5 200 C 25 190, 50 215, 80 205 S 120 192, 140 200"/>
+  <path d="M-5 207 C 26 198, 52 222, 82 212 S 121 199, 140 207"/>
+  <ellipse cx="108" cy="80" rx="16" ry="9"/><ellipse cx="108" cy="80" rx="10" ry="5.5"/><ellipse cx="108" cy="80" rx="4.5" ry="2.4"/>
+  <ellipse cx="25" cy="165" rx="14" ry="8"/><ellipse cx="25" cy="165" rx="8.5" ry="4.6"/>
+ </g>
+ <path d="M12 225 C 30 190, 15 160, 40 140 S 95 120, 100 90 S 80 40, 120 18" fill="none" stroke="#d8b46a" stroke-width=".45" stroke-dasharray="1.6 1.6" opacity=".6"/>
+ <g stroke="#d8b46a" stroke-width=".5" opacity=".6"><path d="M117 15l6 6M123 15l-6 6"/></g>
+</svg><div class="frame"></div><div class="frame2"></div><svg class="corner tl" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><svg class="corner tr" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><svg class="corner bl" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><svg class="corner br" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><div class="content"><div class="sec">
+ <div class="secline"><span></span><svg class="si" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span></span></div>
+ <h2>Nei dintorni</h2>
+ <div class="script">fuori porta</div>
+ <p class="q">Avete mezza giornata libera?</p>
+</div><div class="card">
+ <div class="ch"><div class="med"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></div><div class="nm"><h3>REGGIA DI VENARIA</h3><div class="kind">La reggia dei Savoia</div></div><span class="tag"><svg class="ti" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Da non perdere</span></div>
+ <p class="txt">Saloni, giardini immensi e <b>mezza giornata da re e regina</b>. A circa 20 minuti.</p>
+ <div class="info">Venaria Reale · meglio comprare i biglietti online</div>
+ <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Reggia+di+Venaria+Reale"><svg class="bi" viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>APRI LA MAPPA</a></div>
+</div><div class="card">
+ <div class="ch"><div class="med"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div><div class="nm"><h3>PARCO LA MANDRIA</h3><div class="kind">Boschi e natura</div></div></div>
+ <p class="txt">Un grande parco con boschi e animali in libertà: <b>perfetto per una passeggiata</b> in due.</p>
+ <div class="info">Venaria Reale · circa 15 minuti</div>
+ <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Parco+La+Mandria+Venaria+Reale"><svg class="bi" viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>APRI LA MAPPA</a></div>
+</div><div class="card">
+ <div class="ch"><div class="med"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div><div class="nm"><h3>TORINO CENTRO</h3><div class="kind">Piazza San Carlo e la Mole</div></div></div>
+ <p class="txt">La piazza più elegante della città, la Mole e <b>una cioccolata calda</b> in un caffè storico.</p>
+ <div class="info">Torino · circa 30 minuti</div>
+ <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Piazza+San+Carlo+Torino"><svg class="bi" viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>APRI LA MAPPA</a></div>
+</div></div><div class="pnum">VIII</div></section><section class="page last"><img class="bgphoto saunabg" src="sauna_bg.png"><svg class="mapbg" viewBox="0 0 135 240" preserveAspectRatio="none">
+ <g fill="none" stroke="#d8b46a" stroke-width=".25" opacity=".55">
+  <path d="M-5 40 C 20 30, 40 55, 70 45 S 120 30, 140 42"/>
+  <path d="M-5 47 C 22 38, 42 62, 72 52 S 118 38, 140 50"/>
+  <path d="M-5 120 C 30 105, 55 140, 90 125 S 125 110, 140 118"/>
+  <path d="M-5 128 C 30 114, 57 148, 92 133 S 126 118, 140 126"/>
+  <path d="M-5 200 C 25 190, 50 215, 80 205 S 120 192, 140 200"/>
+  <path d="M-5 207 C 26 198, 52 222, 82 212 S 121 199, 140 207"/>
+  <ellipse cx="108" cy="80" rx="16" ry="9"/><ellipse cx="108" cy="80" rx="10" ry="5.5"/><ellipse cx="108" cy="80" rx="4.5" ry="2.4"/>
+  <ellipse cx="25" cy="165" rx="14" ry="8"/><ellipse cx="25" cy="165" rx="8.5" ry="4.6"/>
+ </g>
+ <path d="M12 225 C 30 190, 15 160, 40 140 S 95 120, 100 90 S 80 40, 120 18" fill="none" stroke="#d8b46a" stroke-width=".45" stroke-dasharray="1.6 1.6" opacity=".6"/>
+ <g stroke="#d8b46a" stroke-width=".5" opacity=".6"><path d="M117 15l6 6M123 15l-6 6"/></g>
+</svg><div class="frame"></div><div class="frame2"></div><svg class="corner tl" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><svg class="corner tr" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><svg class="corner bl" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><svg class="corner br" viewBox="0 0 40 40"><path d="M2 38 V14 Q2 2 14 2 H38" fill="none" stroke="#d8b46a" stroke-width="1"/><path d="M7 38 V17 Q7 7 17 7 H38" fill="none" stroke="#d8b46a" stroke-width=".5"/><circle cx="12" cy="12" r="1.8" fill="#d8b46a"/></svg><div class="content">
+ <div class="sec" style="margin-top:6mm">
+  <div class="secline"><span></span><svg class="si" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span></span></div>
+  <h2>Ora tocca a voi</h2>
+  <div class="script">raccontateci tutto</div>
+ </div>
+ <div class="ask">
+  <div class="aq"><div class="n">?</div><div>Qual è stato il <b>vostro posto preferito</b>? Scriveteci: lo aggiungeremo alla guida.</div></div>
+  <div class="aq"><svg class="ai" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".6"/></svg><div>Scattate una foto e <b>taggateci</b> su Instagram: la condivideremo nelle storie.</div></div>
+  <div class="aq"><svg class="ai" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><div>Vi siete trovati bene? <b>Una recensione</b> per noi vale tantissimo.</div></div>
+  <div class="aq"><svg class="ai" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><div>Volete tornare o fare un regalo? Chiedeteci della <b>gift card</b> del Rustico.</div></div>
+ </div>
+ <div class="btns center"><a class="btn" href="https://www.instagram.com/ilrustico_suiteesauna/"><svg class="bi" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".6"/></svg>@ilrustico_suiteesauna</a></div>
+ <div class="bye">
+  <p class="thanks">Grazie di aver scelto il Rustico.</p>
+  <div class="script big">Enjoy your stay</div>
+  <div class="caps">IL RUSTICO · ROMANTIC SUITE &amp; SAUNA</div>
+  <div class="small">Ciriè · Torino</div>
+ </div>
+</div><div class="pnum">IX</div></section><script>{
+const pages=[...document.querySelectorAll('.page')];
+function fit(){const pw=135*96/25.4;const z=Math.min(1.25,(window.innerWidth-16)/pw);pages.forEach(p=>p.style.zoom=z);}
+fit();window.addEventListener('resize',fit);
+}</script></body></html>
