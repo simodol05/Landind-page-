@@ -1,0 +1,16 @@
+{
+  "comune": { "palette": "oro", "font_script": "pinyon", "font_caps": "cinzel", "divisore": "stella" },
+  "grafiche": [
+    { "foto": "../../../../foto-originali/suite-romantica.jpg", "formato": "story", "grading": "natale",
+      "posizione": "alto", "sopratitolo": "Il Rustico", "titolo": "Christmas Edition",
+      "output": "/tmp/claude-0/s/388983338947/scratchpad/test/suite-natale-story.jpg" },
+    { "foto": "../../../../foto-originali/sauna.jpg", "formato": "post", "grading": "luxury-caldo",
+      "posizione": "basso", "sopratitolo": "Romantic Suite & Sauna", "titolo": "Il tuo rifugio",
+      "sottotitolo": "Calore, silenzio e luce soffusa per una notte solo vostra",
+      "output": "/tmp/claude-0/s/388983338947/scratchpad/test/sauna-post.jpg" },
+    { "foto": "../../../../foto-originali/suite-romantica.jpg", "formato": "square", "grading": "moody",
+      "posizione": "centro", "cornice": true, "sopratitolo": "San Valentino", "titolo_serif": "Una notte da ricordare",
+      "divisore": "rombo", "cta": "Prenota in DM", "firma": "@ilrustico",
+      "output": "/tmp/claude-0/s/388983338947/scratchpad/test/suite-square.jpg" }
+  ]
+}
