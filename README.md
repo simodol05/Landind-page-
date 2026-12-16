@@ -9,6 +9,25 @@ e invita l'ospite a tornare nella chat Airbnb per comunicare quale desidera.
 
 ## Come pubblicarla online (gratis)
 
+### Indirizzo attuale — Cloudflare
+
+Il sito e' pubblicato su Cloudflare all'indirizzo
+**https://ilrustico-servizi-extra.slholding00.workers.dev**
+(la guida privata e' in `/guida/`).
+
+Il vecchio indirizzo Netlify (`ilrustico-servizi-extra.netlify.app`) non e' piu'
+attivo: e' stato sospeso per esaurimento dei crediti gratuiti.
+
+Come funziona: un piccolo Worker (`cloudflare/worker.js`) serve i file
+statici, che sono salvati in Workers KV. Per ripubblicare dopo una modifica:
+
+```bash
+CLOUDFLARE_ACCOUNT_ID=... CLOUDFLARE_API_TOKEN=... bash tools/pubblica-cloudflare.sh
+```
+
+Lo script carica in KV tutti i file pubblici (esclusi `foto-originali`,
+`tools`, `cloudflare`, README e configurazioni) e poi esegue `wrangler deploy`.
+
 ### Opzione A — Netlify, un tocco solo (funziona anche da iPhone e iPad)
 
 [![Pubblica su Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/simodol05/Landind-page-)
