@@ -1,0 +1,11 @@
+// Pubblicazione su Cloudflare: Worker che serve i file statici da Workers KV.
+// Per ripubblicare: bash tools/pubblica-cloudflare.sh
+{
+  "name": "ilrustico-servizi-extra",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-09-01",
+  "workers_dev": true,
+  "kv_namespaces": [
+    { "binding": "FILES", "id": "b7126d1e7a534e93a2e5bee37b160bee" }
+  ]
+}
