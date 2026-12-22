@@ -12,8 +12,9 @@ e invita l'ospite a tornare nella chat Airbnb per comunicare quale desidera.
 ### Indirizzo attuale — Cloudflare
 
 Il sito e' pubblicato su Cloudflare all'indirizzo
-**https://ilrustico-servizi-extra.slholding00.workers.dev**
-(la guida privata e' in `/guida/`).
+**https://ilrusticosuite.it** (la guida privata e' in **https://ilrusticosuite.it/guida/**).
+`www.ilrusticosuite.it` rimanda al dominio principale. Resta attivo anche
+l'indirizzo tecnico https://ilrustico-servizi-extra.slholding00.workers.dev
 
 Il vecchio indirizzo Netlify (`ilrustico-servizi-extra.netlify.app`) non e' piu'
 attivo: e' stato sospeso per esaurimento dei crediti gratuiti.

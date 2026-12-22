@@ -40,6 +40,9 @@ export default {
       return new Response("Metodo non consentito", { status: 405, headers: { Allow: "GET, HEAD" } });
     }
     const url = new URL(request.url);
+    if (url.hostname === "www.ilrusticosuite.it") {
+      return Response.redirect("https://ilrusticosuite.it" + url.pathname + url.search, 301);
+    }
     let percorso = decodeURIComponent(url.pathname).replace(/^\/+/, "");
 
     // Cartelle senza barra finale: reindirizza come fa un hosting statico.

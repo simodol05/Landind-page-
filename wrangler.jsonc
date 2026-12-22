@@ -5,6 +5,11 @@
   "main": "cloudflare/worker.js",
   "compatibility_date": "2026-09-01",
   "workers_dev": true,
+  // Dominio proprio (zona ilrusticosuite.it su Cloudflare): www rimanda al dominio principale.
+  "routes": [
+    { "pattern": "ilrusticosuite.it", "custom_domain": true },
+    { "pattern": "www.ilrusticosuite.it", "custom_domain": true }
+  ],
   "kv_namespaces": [
     { "binding": "FILES", "id": "b7126d1e7a534e93a2e5bee37b160bee" }
   ]
